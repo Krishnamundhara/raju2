@@ -1,0 +1,134 @@
+
+/* Navbar animations and effects */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.1);
+  }
+}
+
+@keyframes textShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Smooth scroll behavior for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced mobile menu animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navbar background effect on scroll */
+.navbar-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+/* Link hover effect */
+.nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 50%;
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover {
+  animation: glow 2s infinite;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Logo container effect */
+.logo-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.logo-container:hover::before {
+  left: 100%;
+}
+
+/* Light/Dark theme options */
+/* Light theme (default) */
+.navbar-light {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #1f2937;
+}
+
+.navbar-light .nav-link {
+  color: #4b5563;
+}
+
+.navbar-light .nav-link:hover {
+  color: #2563eb;
+}
+
+/* Dark theme */
+.navbar-dark {
+  background-color: #1f2937;
+  color: #ffffff;
+}
+
+.navbar-dark .nav-link {
+  color: #ffffff;
+}
+
+.navbar-dark .nav-link:hover {
+  color: #3b82f6;
+}
+
+/* Animation for mobile menu */
+.mobile-menu {
+  animation: slideDown 0.3s ease forwards;
+}
